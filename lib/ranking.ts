@@ -60,6 +60,9 @@ type Row = [string, string, string, string, Region, number, number];
 
 const WORLD_ROWS: Row[] = [
   // ---- South Asia ----
+  ['Dhaka', 'ঢাকা', 'Bangladesh', 'বাংলাদেশ', 'southasia', 23.8106, 90.4126],
+  ['Chattogram', 'চট্টগ্রাম', 'Bangladesh', 'বাংলাদেশ', 'southasia', 22.3569, 91.7832],
+  ['Sylhet', 'সিলেট', 'Bangladesh', 'বাংলাদেশ', 'southasia', 24.8949, 91.8687],
   ['Delhi', 'দিল্লি', 'India', 'ভারত', 'southasia', 28.6139, 77.209],
   ['Karachi', 'করাচি', 'Pakistan', 'পাকিস্তান', 'southasia', 24.8607, 67.0011],
   ['Islamabad', 'ইসলামাবাদ', 'Pakistan', 'পাকিস্তান', 'southasia', 33.6844, 73.0479],
@@ -335,9 +338,12 @@ function withSlugs(list: RankCity[], bd: boolean): CityPageInfo[] {
   });
 }
 
+const BD_CITY_NAMES = new Set(BD_CITIES.map((c) => c.en));
+
 export const ALL_CITIES: CityPageInfo[] = [
   ...withSlugs(BD_CITIES, true),
-  ...withSlugs(WORLD_CITIES, false),
+  // world pages skip cities that already have a Bangladesh landing page
+  ...withSlugs(WORLD_CITIES.filter((c) => !BD_CITY_NAMES.has(c.en)), false),
 ];
 
 export function cityBySlug(slug: string): CityPageInfo | null {

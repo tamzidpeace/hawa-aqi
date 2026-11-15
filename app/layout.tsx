@@ -82,7 +82,8 @@ const WEB_APP_LD = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="bn" className={`${inter.variable} ${notoBn.variable}`}>
-      <body>
+      {/* Grammarly-style extensions inject attributes on <body> before hydration */}
+      <body suppressHydrationWarning>
         {children}
         <script
           type="application/ld+json"

@@ -21,10 +21,10 @@ SEO.
 - 🔖 **Save places**: bookmark any location; saved places appear in the search
   sheet for quick switching
 - 🏆 **City ranking**: top-5 Bangladesh preview on home + full ranking page at
-  `/ranking` — 16 Bangladeshi cities and **183 world cities** (nearly every
-  country's capital / major city), with region filter chips, city/country
-  search (English & বাংলা), sortable most polluted / cleanest; tap a city to
-  make it your location
+  `/ranking` — 16 Bangladeshi cities and **186 world cities** (nearly every
+  country's capital / major city, incl. Dhaka, Chattogram & Sylhet), with
+  region filter chips, city/country search (English & বাংলা), sortable most
+  polluted / cleanest; tap a city to make it your location
 - 🌐 **বাংলা / English** toggle, share button, auto-refresh every 15 min
 
 ## SEO / SSR (why Next.js)

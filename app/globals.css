@@ -830,6 +830,20 @@ main {
   flex: none;
 }
 
+.warn-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #ffb59e;
+  background: rgba(255, 120, 80, 0.1);
+  border-color: rgba(255, 120, 80, 0.3);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.warn-card svg {
+  flex: none;
+}
+
 .skel {
   position: relative;
   overflow: hidden;
@@ -1203,6 +1217,7 @@ footer {
 
   .locbar,
   .error-card,
+  .warn-card,
   .nearby-card,
   .pol-card,
   .fc-card,
@@ -1562,6 +1577,17 @@ footer {
   background: rgba(var(--ac-rgb, 0, 217, 125), 0.1);
 }
 
+/* ranking page is a plain list — keep one centered column,
+   never the home dashboard's two-column grid */
+.rank-page {
+  max-width: 720px;
+}
+.rank-page main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
 .rank-list {
   display: flex;
   flex-direction: column;
@@ -1646,7 +1672,7 @@ footer {
   font-weight: 800;
   font-size: 15.5px;
   font-variant-numeric: tabular-nums;
-  min-width: 36px;
+  min-width: 42px;
   text-align: right;
 }
 

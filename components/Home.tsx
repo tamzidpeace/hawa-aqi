@@ -31,13 +31,19 @@ export function Home() {
   // start empty on both server and client (no hydration mismatch),
   // then restore the last location from localStorage after mount
   const [loc, setLocState] = useState<SavedLoc | null>(null);
+  const [manualGeo, setManualGeo] = useState(false);
   useEffect(() => {
     try {
       const s = JSON.parse(localStorage.getItem('hawa.loc') || 'null');
-      if (s && typeof s.lat === 'number' && typeof s.lon === 'number') setLocState(s);
+      if (s && typeof s.lat === 'number' && typeof s.lon === 'number') {
+        setLocState(s);
+        // GPS locations follow the user's current position; manual picks stay put
+        if (s.source === 'gps') geo.request();
+      }
     } catch {
       /* ignore */
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const setLoc = (l: SavedLoc | null) => {
     setLocState(l);
@@ -82,6 +88,12 @@ export function Home() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [geo.status, geo.lat, geo.lon, lang]);
+
+  const locate = () => {
+    if (geo.status === 'locating') return;
+    setManualGeo(true);
+    geo.request();
+  };
 
   const share = async () => {
     if (!data || !band) return;
@@ -252,6 +264,14 @@ export function Home() {
               <Icon name="search" size={16} />
             </button>
             <button
+              className={`icon-btn sm${geo.status === 'locating' ? ' spin' : ''}`}
+              onClick={locate}
+              aria-label={t('useLocation')}
+              title={t('useLocation')}
+            >
+              <Icon name="locate" size={16} />
+            </button>
+            <button
               className={`icon-btn sm${loading ? ' spin' : ''}`}
               onClick={reload}
               aria-label={t('refresh')}
@@ -267,6 +287,20 @@ export function Home() {
               <button className="btn btn-ghost btn-sm" onClick={reload}>
                 {t('retry')}
               </button>
+            </div>
+          )}
+
+          {geo.status === 'error' && manualGeo && (
+            <div className="card warn-card">
+              <Icon name="alert" size={18} />
+              <span>
+                <b>{t('locatingFailed')}.</b>{' '}
+                {geo.error === 'denied'
+                  ? t('permitHint')
+                  : geo.error === 'unsupported'
+                    ? t('unsupportedHint')
+                    : ''}
+              </span>
             </div>
           )}
 

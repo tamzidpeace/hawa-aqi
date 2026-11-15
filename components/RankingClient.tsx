@@ -79,7 +79,7 @@ export function RankingClient({ initialBd }: { initialBd: RankEntry[] | null }) 
     <div className="app" data-band="good">
       <div className="bg-blob b1" />
       <div className="bg-blob b2" />
-      <div className="page">
+      <div className="page rank-page">
         <header className="top">
           <div className="brand">
             <button className="icon-btn" onClick={() => router.push('/')} aria-label={t('back')}>
@@ -203,7 +203,7 @@ export function RankingClient({ initialBd }: { initialBd: RankEntry[] | null }) 
                               background: `${band.color}1a`,
                             }}
                           >
-                            {lang === 'bn' ? band.bn : band.en}
+                            {lang === 'bn' ? band.sBn : band.sEn}
                           </span>
                         )}
                         <span className="rank-aqi" style={{ color: band?.color ?? 'inherit' }}>
