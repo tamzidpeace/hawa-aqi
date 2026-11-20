@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { fetchAir, type AirResult } from './api';
+import { fetchAir, fetchStationAir, type AirResult } from './api';
 import type { Lang } from './i18n';
 
 /* ---------------- language ---------------- */
@@ -98,7 +98,30 @@ export function useAir(
     const cached = readCache(lat, lon);
     if (cached) setData(cached);
     try {
-      const d = await fetchAir(lat, lon);
+      // station (nearest monitor) first for the headline value; the model
+      // still supplies the 24h forecast and any pollutant a station omits
+      const [model, station] = await Promise.all([
+        fetchAir(lat, lon),
+        fetchStationAir(lat, lon),
+      ]);
+      const d: AirResult = station
+        ? {
+            ...model,
+            aqi: station.aqi,
+            estimated: false,
+            pollutants: {
+              pm25: station.pollutants.pm25 ?? model.pollutants.pm25,
+              pm10: station.pollutants.pm10 ?? model.pollutants.pm10,
+              o3: station.pollutants.o3 ?? model.pollutants.o3,
+              no2: station.pollutants.no2 ?? model.pollutants.no2,
+              so2: station.pollutants.so2 ?? model.pollutants.so2,
+              co: station.pollutants.co ?? model.pollutants.co,
+            },
+            updated: station.updated,
+            station: station.station,
+            dataSource: 'station',
+          }
+        : { ...model, station: null, dataSource: 'model' };
       setData(d);
       try {
         localStorage.setItem(

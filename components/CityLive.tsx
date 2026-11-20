@@ -119,6 +119,7 @@ export function CityLive({ city, ssrAqi }: { city: CityPageInfo; ssrAqi: number 
                     : city.bd
                       ? t('bd')
                       : '',
+                  data?.station ? `${t('station')}: ${data.station}` : '',
                   data?.updated
                     ? t('updated').replace('{x}', fmtTime(data.updated, lang))
                     : '',
@@ -210,7 +211,7 @@ export function CityLive({ city, ssrAqi }: { city: CityPageInfo; ssrAqi: number 
         </main>
 
         <footer>
-          <div>{t('source')}</div>
+          <div>{data?.dataSource === 'station' ? t('sourceStation') : t('source')}</div>
           <div>{t('disclaimer')}</div>
           {install.isIOS && !install.standalone && <div className="ios-hint">{t('addHome')}</div>}
         </footer>

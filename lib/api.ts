@@ -26,6 +26,16 @@ export interface AirResult {
   pollutants: AirPollutants;
   hourly: HourlyPoint[];
   updated: string;
+  /** nearest monitoring-station name when the headline value is station-based */
+  station?: string | null;
+  dataSource?: 'model' | 'station';
+}
+
+export interface StationAir {
+  aqi: number;
+  pollutants: AirPollutants;
+  updated: string;
+  station: string;
 }
 
 /* EPA 2024 PM2.5 → AQI breakpoints (24h standard, used as fallback estimate) */
@@ -88,6 +98,19 @@ export async function fetchAir(lat: number, lon: number): Promise<AirResult> {
     hourly,
     updated: c.time,
   };
+}
+
+/** Nearest WAQI monitoring station via our server route (token stays hidden). */
+export async function fetchStationAir(lat: number, lon: number): Promise<StationAir | null> {
+  try {
+    const r = await fetch(`/api/air?lat=${lat}&lon=${lon}`);
+    if (r.status === 204) return null;
+    if (!r.ok) return null;
+    const j = await r.json();
+    return j && typeof j.aqi === 'number' ? (j as StationAir) : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function searchPlaces(q: string, lang: string): Promise<Place[]> {

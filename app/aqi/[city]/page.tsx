@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { CityLive } from '../../../components/CityLive';
 import { bandOf } from '../../../lib/aqi';
 import { ALL_CITIES, cityBySlug, getCityAqi } from '../../../lib/ranking';
+import { nearestStation } from '../../../lib/waqi';
 
 // regenerate the static pages every 15 minutes so the AQI stays fresh
 export const revalidate = 900;
@@ -19,7 +20,7 @@ export async function generateMetadata({
   const { city: slug } = await params;
   const c = cityBySlug(slug);
   if (!c) return {};
-  const aqi = await getCityAqi(c.en);
+  const aqi = (await nearestStation(c.lat, c.lon))?.aqi ?? (await getCityAqi(c.en));
   const band = aqi != null ? bandOf(aqi) : null;
   const aqiTxt = aqi != null ? `AQI ${aqi}${band ? ` (${band.en} / ${band.bn})` : ''}` : 'live AQI';
   const country = c.country ?? (c.bd ? 'Bangladesh' : '');
@@ -43,6 +44,6 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
   const { city: slug } = await params;
   const c = cityBySlug(slug);
   if (!c) notFound();
-  const aqi = await getCityAqi(c.en);
+  const aqi = (await nearestStation(c.lat, c.lon))?.aqi ?? (await getCityAqi(c.en));
   return <CityLive city={c} ssrAqi={aqi} />;
 }

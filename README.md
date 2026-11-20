@@ -50,15 +50,23 @@ Canonical/OG URLs use `NEXT_PUBLIC_SITE_URL` (defaults to
 NEXT_PUBLIC_SITE_URL=https://your-domain.com npm run build
 ```
 
-## Data sources (free, no API key)
+## Data sources (free, no payment)
 
-- Air quality: [Open-Meteo Air Quality API](https://open-meteo.com/en/docs/air-quality-api)
-  (CAMS model, US AQI)
+- **Monitoring-station data (optional)**: [WAQI / aqicn.org](https://aqicn.org)
+  — the same government & embassy monitors aggregated by IQAir-style sites.
+  Free for non-commercial use; request a token at
+  <https://aqicn.org/data-platform/token> (name + email, instant) and put it in
+  `.env.local` as `WAQI_TOKEN=...`. When set, the current AQI, band and
+  pollutant levels come from the nearest station (within 40 km, shown with the
+  station name); the 24-hour forecast still comes from the model.
+- Air quality model: [Open-Meteo Air Quality API](https://open-meteo.com/en/docs/air-quality-api)
+  (CAMS model, US AQI) — always the fallback and the forecast source
 - Place search: Open-Meteo Geocoding API
 - Reverse geocoding: BigDataCloud client API
 
-> Values are model-based estimates; a nearby government reference monitor can
-> differ.
+> Without `WAQI_TOKEN` everything works exactly as before (model-only).
+> Station values are measured; model values are estimates — a nearby
+> government reference monitor can differ from the model.
 
 ## Run
 

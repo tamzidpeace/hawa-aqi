@@ -244,6 +244,7 @@ export function Home() {
               <h1 className="loc-name">{loc.name}</h1>
               <div className="loc-meta" suppressHydrationWarning>
                 {loc.source === 'gps' ? t('gps') : t('manual')}
+                {data?.station && ` · ${t('station')}: ${data.station}`}
                 {data?.updated &&
                   ` · ${t('updated').replace('{x}', fmtTime(data.updated, lang))}`}
               </div>
@@ -356,7 +357,7 @@ export function Home() {
         </main>
 
         <footer>
-          <div>{t('source')}</div>
+          <div>{data?.dataSource === 'station' ? t('sourceStation') : t('source')}</div>
           <div>{t('disclaimer')}</div>
           {install.isIOS && !install.standalone && <div className="ios-hint">{t('addHome')}</div>}
         </footer>
