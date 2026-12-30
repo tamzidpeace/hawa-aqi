@@ -221,6 +221,9 @@ export function RankingClient({ initialBd }: { initialBd: RankEntry[] | null }) 
         <footer>
           <div>{t('source')}</div>
           <div>{t('disclaimer')}</div>
+          <div style={{ marginTop: 8, fontVariantNumeric: 'tabular-nums' }}>
+            <span data-my-analytics-count>—</span> visits
+          </div>
         </footer>
       </div>
     </div>

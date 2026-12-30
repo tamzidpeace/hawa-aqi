@@ -90,6 +90,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(WEB_APP_LD) }}
         />
         <SwRegister />
+        <script
+          defer
+          src="https://my-analytics.curious-arafat.workers.dev/tracker.js"
+          data-site="hawa-aqi"
+          data-spa="true"
+        />
       </body>
     </html>
   );

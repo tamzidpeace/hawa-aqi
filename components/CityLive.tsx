@@ -214,6 +214,9 @@ export function CityLive({ city, ssrAqi }: { city: CityPageInfo; ssrAqi: number 
           <div>{data?.dataSource === 'station' ? t('sourceStation') : t('source')}</div>
           <div>{t('disclaimer')}</div>
           {install.isIOS && !install.standalone && <div className="ios-hint">{t('addHome')}</div>}
+          <div style={{ marginTop: 8, fontVariantNumeric: 'tabular-nums' }}>
+            <span data-my-analytics-count>—</span> visits
+          </div>
         </footer>
       </div>
     </div>
